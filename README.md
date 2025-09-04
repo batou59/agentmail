@@ -24,6 +24,8 @@ Un agent **Python** qui se connecte à une boîte **Gmail** via **IMAP**, filtre
 ---
 
 ## 🔑 Variables d’environnement attendues  
+
+### 📧 IMAP (Gmail)  
 - ✉️ **IMAP_HOST** → hôte IMAP (ex: `imap.gmail.com`)  
 - 🔌 **IMAP_PORT** → port IMAP (ex: `993`)  
 - 👤 **IMAP_USER** → adresse Gmail  
@@ -31,6 +33,7 @@ Un agent **Python** qui se connecte à une boîte **Gmail** via **IMAP**, filtre
 - 📂 **IMAP_FOLDER** → dossier surveillé (ex: `INBOX`)  
 - 🎯 **SENDER_FILTER** → adresse expéditeur filtrée  
 
+### 🗄️ MongoDB  
 - 🗄️ **MONGO_INITDB_ROOT_USERNAME** → super-utilisateur MongoDB  
 - 🔐 **MONGO_INITDB_ROOT_PASSWORD** → mot de passe root MongoDB  
 - 💾 **MONGO_DB** → base cible  
@@ -38,9 +41,10 @@ Un agent **Python** qui se connecte à une boîte **Gmail** via **IMAP**, filtre
 - 👥 **APP_USER** → utilisateur applicatif  
 - 🔑 **APP_PWD** → mot de passe applicatif  
 
+### 🌐 Mongo Express  
 - 🔒 **ME_CONFIG_BASICAUTH_USERNAME** → login Mongo Express  
 - 🔑 **ME_CONFIG_BASICAUTH_PASSWORD** → mot de passe Mongo Express  
-
+ 
 ---
 
 ## 📦 Dépendances Python  
