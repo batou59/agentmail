@@ -1,0 +1,62 @@
+# ----------------------
+# Environnements & secrets
+# ----------------------
+.env
+*.env.local
+*.env.development
+*.env.production
+
+# ----------------------
+# Données Mongo
+# ----------------------
+mongo_data/
+
+# ----------------------
+# Python
+# ----------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+ENV/
+Pipfile.lock
+poetry.lock
+
+# ----------------------
+# Logs
+# ----------------------
+*.log
+logs/
+*.pid
+*.seed
+*.cover
+
+# ----------------------
+# OS / Editeurs
+# ----------------------
+# Windows
+Thumbs.db
+ehthumbs.db
+desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# VSCode / JetBrains
+.vscode/
+.idea/
+
+# ----------------------
+# Docker
+# ----------------------
+# Ignore volumes/données locales
+*/.docker
