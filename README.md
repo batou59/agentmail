@@ -46,3 +46,8 @@ Un agent **Python** qui se connecte à une boîte **Gmail** via **IMAP**, filtre
 ## 📦 Dépendances Python  
 - 🐍 **pymongo >= 4.7**  
 - ⚙️ **python-dotenv >= 1.0**  
+---
+
+🐼  
+**— Batou**
+
