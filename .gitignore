@@ -10,6 +10,7 @@
 # Données Mongo
 # ----------------------
 mongo_data/
+mongo_init/
 
 # ----------------------
 # Python
