@@ -10,7 +10,7 @@
 # Données Mongo
 # ----------------------
 mongo_data/
-mongo_init/
+mongo_init/01-init-user.js
 
 # ----------------------
 # Python
