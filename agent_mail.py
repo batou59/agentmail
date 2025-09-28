@@ -4,7 +4,8 @@ from datetime import datetime, timezone
 from pymongo import MongoClient
 from dotenv import load_dotenv
 
-def log(msg): print(f"[agent] {msg}", flush=True)
+def log(msg): 
+    print(f"[agent] {msg}", flush=True)
 
 def env(name, default=None, required=False):
     v = os.getenv(name, default)
@@ -13,7 +14,8 @@ def env(name, default=None, required=False):
     return v
 
 def decode_header_str(v):
-    if not v: return ""
+    if not v:
+        return ""
     try:
         return str(make_header(decode_header(v)))
     except Exception:
@@ -29,18 +31,18 @@ def decode_bytes(b: bytes) -> str:
 
 def iter_csv_bytes(b: bytes):
     text = decode_bytes(b)
-    # Essaye DictReader (avec en-tête). Si échec, fallback en colonnes génériques.
+    # Essaie DictReader (avec en-tête). Sinon fallback en colonnes génériques.
     try:
         reader = csv.DictReader(io.StringIO(text))
         if reader.fieldnames and all(f is not None for f in reader.fieldnames):
             for row in reader:
-                yield { (k or "").strip(): (v.strip() if isinstance(v,str) else v) for k,v in row.items() }
+                yield {(k or "").strip(): (v.strip() if isinstance(v, str) else v) for k, v in row.items()}
             return
     except Exception:
         pass
     reader = csv.reader(io.StringIO(text))
     for row in reader:
-        yield { f"col{i+1}": (c.strip() if isinstance(c,str) else c) for i,c in enumerate(row) }
+        yield {f"col{i+1}": (c.strip() if isinstance(c, str) else c) for i, c in enumerate(row)}
 
 def main():
     load_dotenv()
@@ -48,16 +50,15 @@ def main():
     # IMAP
     imap_host   = env("IMAP_HOST", required=True)
     imap_port   = int(env("IMAP_PORT", "993"))
-    imap_user   = env("IMAP_USER", required=True)     # reçoit: karim.mansourim@gmail.com
+    imap_user   = env("IMAP_USER", required=True)     # destinataire
     imap_pass   = env("IMAP_PASS", required=True)
     imap_folder = env("IMAP_FOLDER", "INBOX")
-    sender      = env("SENDER_FILTER", required=True) # envoie:  batou59100@hotmail.fr
+    sender      = env("SENDER_FILTER", required=True) # expéditeur
 
-    # Mongo (utilisateur applicatif non-root)
-    mongo_uri = f"mongodb://{env('APP_USER','app_user')}:{env('APP_PWD','app_pwd')}@localhost:27017/{env('MONGO_DB','ma_base')}"
+    # MongoDB (URI complet obligatoire)
+    mongo_uri = env("MONGO_URI", required=True)
     mongo_db  = env("MONGO_DB", required=True)
     mongo_col = env("MONGO_COLLECTION", required=True)
-
     coll = MongoClient(mongo_uri)[mongo_db][mongo_col]
 
     log("Connexion IMAP TLS…")
@@ -66,7 +67,7 @@ def main():
 
     typ, _ = M.select(imap_folder, readonly=False)
     if typ != "OK":
-      raise RuntimeError(f"IMAP select échoué: {imap_folder}")
+        raise RuntimeError(f"IMAP select échoué: {imap_folder}")
 
     # Non lus + From
     criteria = f'(UNSEEN FROM "{sender}")'
@@ -96,7 +97,7 @@ def main():
         for part in msg.walk():
             if part.get_content_disposition() != "attachment":
                 continue
-            filename = decode_header_str(part.get_filename() or part.get_param('name'))
+            filename = decode_header_str(part.get_filename() or part.get_param("name"))
             ctype = (part.get_content_type() or "").lower()
             if not (filename.lower().endswith(".csv") or ctype in ("text/csv", "application/vnd.ms-excel")):
                 continue
@@ -113,8 +114,8 @@ def main():
                         "subject": subject,
                         "date_header": date_hdr,
                         "row_index": i,
-                        "received_at_utc": datetime.now(timezone.utc)
-                    }
+                        "received_at_utc": datetime.now(timezone.utc),
+                    },
                 }
                 coll.insert_one(doc)
                 inserted += 1
